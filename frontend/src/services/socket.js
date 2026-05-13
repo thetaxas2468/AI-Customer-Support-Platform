@@ -4,6 +4,7 @@
 // before accepting the connection (see backend/src/socket/index.js auth middleware).
 // ─────────────────────────────────────────────────────────────────────────────
 import { io } from 'socket.io-client';
+import logger from '../utils/logger';
 
 // Module-level variable — only one socket exists at a time
 let socket = null;
@@ -17,11 +18,30 @@ let socket = null;
  */
 export const connectSocket = (token) => {
   if (socket?.connected) return socket; // reuse if already alive
+
   socket = io('http://localhost:5000', {
     auth: { token },
     autoConnect: true,
     reconnectionAttempts: 5, // retry up to 5 times before giving up
   });
+
+  // ─── Connection lifecycle logging ─────────────────────────────────────────
+  socket.on('connect', () => {
+    logger.success('Socket connected', { socketId: socket.id });
+  });
+
+  socket.on('disconnect', (reason) => {
+    logger.warn('Socket disconnected', { reason });
+  });
+
+  socket.on('connect_error', (err) => {
+    logger.error('Socket connection error', { error: err.message });
+  });
+
+  socket.on('reconnect', (attempt) => {
+    logger.info('Socket reconnected', { attempt });
+  });
+
   return socket;
 };
 
@@ -30,8 +50,11 @@ export const connectSocket = (token) => {
  * reference. Called on logout so the next user starts with a fresh socket.
  */
 export const disconnectSocket = () => {
-  socket?.disconnect();
-  socket = null;
+  if (socket) {
+    logger.info('Socket disconnecting (logout)');
+    socket.disconnect();
+    socket = null;
+  }
 };
 
 /**

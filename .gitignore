@@ -28,6 +28,7 @@ desktop.ini
 *.swo
 
 # ── Logs ──────────────────────────────────────────────────────────────────────
-logs/
-*.log
+# Ignore log files but keep the logs/ folders via .gitkeep
+backend/logs/*.log
+frontend/logs/*.log
 npm-debug.log*

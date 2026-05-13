@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const logger = require('../utils/logger');
 
 /**
  * connectDB — Establishes the Mongoose connection to MongoDB Atlas.
@@ -12,9 +13,9 @@ const mongoose = require('mongoose');
 const connectDB = async () => {
   try {
     await mongoose.connect(process.env.MONGODB_URI);
-    console.log('MongoDB connected');
+    logger.info('MongoDB connected', { uri: process.env.MONGODB_URI?.split('@').pop() });
   } catch (err) {
-    console.error('MongoDB connection error:', err.message);
+    logger.error('MongoDB connection failed', { error: err.message });
     process.exit(1);
   }
 };
