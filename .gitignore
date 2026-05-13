@@ -1,0 +1,33 @@
+# ── Dependencies ──────────────────────────────────────────────────────────────
+node_modules/
+
+# ── Environment / secrets ─────────────────────────────────────────────────────
+# .env.example IS committed (it has placeholder values only)
+# .env is NEVER committed (it has real secrets)
+.env
+.env.local
+.env.*.local
+*.env
+
+# ── Claude Code internal files ────────────────────────────────────────────────
+.claude/
+
+# ── Build output ──────────────────────────────────────────────────────────────
+dist/
+build/
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor files ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
